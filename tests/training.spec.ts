@@ -39,7 +39,7 @@ test('Debe mostrar error con contraseña incorrecta', async ({ page }) => {
 });
 
 
-test.describe('Módulo de Autenticación SAUCE DEMO', () => {
+test.describe('Módulo de Autenticación SAUCE DEMO, agregar dos productos', () => {
       // Hook: Se ejecuta antes de cada test dentro de este bloque describe
     test.beforeEach(async ({ page }) => {
         await page.goto('https://www.saucedemo.com/');
@@ -60,6 +60,27 @@ test.describe('Módulo de Autenticación SAUCE DEMO', () => {
 
       // Verificar que el ícono del carrito muestre 2 artículos
       await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('2');
+  });
+
+
+}
+
+
+    
+);
+
+
+test.describe('ERROR messages', () => {
+      // Hook: Se ejecuta antes de cada test dentro de este bloque describe
+    test.beforeEach(async ({ page }) => {
+        await page.goto('https://www.saucedemo.com/');
+        });
+        
+  test('Show message error', async ({ page }) => {
+        await page.getByRole('textbox', { name: 'Username' }).fill('standard_user123');
+        await page.getByRole('textbox', { name: 'Password' }).fill('secret_sauce123');
+        await page.getByRole('button', { name: 'Login' }).click();
+        await expect(page.getByRole('button', {name:'Dismiss error'})).toBeVisible()
   });
 
 
